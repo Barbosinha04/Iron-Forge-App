@@ -18,10 +18,10 @@ export function Footer() {
           <div>
             <h4 className="font-display text-xl mb-4 tracking-wide">Links</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Sobre o Trainer</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Especialidades</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Planos</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">FAQ</a></li>
+              <li><a href="/#sobre" className="text-muted-foreground hover:text-primary transition-colors">Sobre o Trainer</a></li>
+              <li><a href="/#especialidades" className="text-muted-foreground hover:text-primary transition-colors">Especialidades</a></li>
+              <li><a href="/#planos" className="text-muted-foreground hover:text-primary transition-colors">Planos</a></li>
+              <li><a href="/#faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</a></li>
             </ul>
           </div>
           

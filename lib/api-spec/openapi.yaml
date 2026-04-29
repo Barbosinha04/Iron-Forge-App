@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: appointments
+    description: Personal trainer appointments
 paths:
   /healthz:
     get:
@@ -24,6 +26,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /appointments:
+    get:
+      operationId: listAppointments
+      tags: [appointments]
+      summary: List appointments
+      description: List appointments. Filter by email to get a specific athlete's bookings.
+      parameters:
+        - name: email
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Appointment"
+    post:
+      operationId: createAppointment
+      tags: [appointments]
+      summary: Create an appointment
+      description: Schedule a new training appointment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAppointmentInput"
+      responses:
+        "201":
+          description: Appointment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +80,69 @@ components:
           type: string
       required:
         - status
-
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: integer
+        nomeAluno:
+          type: string
+        email:
+          type: string
+        dataTreino:
+          type: string
+          description: ISO date (YYYY-MM-DD) of the training day
+        horaTreino:
+          type: string
+          description: Time of the training (HH:mm)
+        objetivo:
+          type: string
+        experiencia:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nomeAluno
+        - email
+        - dataTreino
+        - horaTreino
+        - objetivo
+        - experiencia
+        - createdAt
+    CreateAppointmentInput:
+      type: object
+      properties:
+        nomeAluno:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          minLength: 3
+        dataTreino:
+          type: string
+          description: ISO date (YYYY-MM-DD)
+        horaTreino:
+          type: string
+          description: HH:mm
+        objetivo:
+          type: string
+          minLength: 1
+        experiencia:
+          type: string
+          minLength: 1
+      required:
+        - nomeAluno
+        - email
+        - dataTreino
+        - horaTreino
+        - objetivo
+        - experiencia

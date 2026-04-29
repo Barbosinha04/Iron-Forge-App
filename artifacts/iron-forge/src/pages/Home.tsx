@@ -1,10 +1,43 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Dumbbell, Activity, Flame, Target, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Dumbbell, Activity, Flame, Target, ArrowRight, CheckCircle2, Award, GraduationCap, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import heroImg from "@/assets/hero-bg.png";
 import textureImg from "@/assets/bg-texture.png";
+
+const FAQ_ITEMS = [
+  {
+    q: "Como funcionam os planos?",
+    a: "Cada plano é um ciclo mensal de periodização. Você recebe um treino estruturado, ajustes semanais de carga baseados nos seus check-ins e acesso direto ao trainer pelo canal definido no seu plano (app, WhatsApp ou presencial). Nada é genérico — todo programa é montado a partir da sua avaliação inicial e dos seus objetivos.",
+  },
+  {
+    q: "Posso cancelar a qualquer momento?",
+    a: "Sim. Não trabalhamos com fidelidade. Você paga mês a mês e pode encerrar quando quiser, sem multa. Mas seja honesto consigo mesmo: resultado real exige no mínimo 12 semanas de trabalho consistente. Quem desiste no meio do ciclo não chega a colher o que plantou.",
+  },
+  {
+    q: "Os treinos são presenciais ou online?",
+    a: "Os dois. O plano Online Pro entrega periodização completa via app com análise de vídeos. O plano Presencial + Online combina sessões na academia com programação completa para os outros dias. O Presencial VIP é acompanhamento total, lado a lado em cada série. Você escolhe a intensidade.",
+  },
+  {
+    q: "Preciso já ter experiência para treinar aqui?",
+    a: "Não. Atendemos desde iniciantes sérios até atletas avançados em preparação para competição. O que pesa não é seu nível atual — é a sua disposição em treinar com método e consistência. Iniciante comprometido evolui mais rápido do que avançado relapso.",
+  },
+  {
+    q: "Como funciona a avaliação inicial?",
+    a: "É uma sessão de 60 minutos onde mapeamos histórico de treino, lesões, mobilidade, padrões de movimento e objetivos. Você sai dela com um diagnóstico claro de prioridades e o programa para os próximos 30 dias já alinhado.",
+  },
+  {
+    q: "O que está incluso na consultoria nutricional?",
+    a: "A nutrição não é parte dos planos base — atuamos exclusivamente com treino. Quando necessário, encaminhamos para nutricionistas parceiros que entendem a demanda de quem treina pesado e trabalham em sintonia com a periodização do seu programa.",
+  },
+];
 
 export function Home() {
   return (
@@ -66,7 +99,7 @@ export function Home() {
       </section>
 
       {/* Specialties */}
-      <section className="py-24 bg-background">
+      <section id="especialidades" className="py-24 bg-background scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16">
             <div>
@@ -107,28 +140,49 @@ export function Home() {
         </div>
       </section>
 
-      {/* Philosophy / About */}
-      <section className="py-24 relative overflow-hidden bg-black">
+      {/* Sobre o Trainer */}
+      <section id="sobre" className="py-24 relative overflow-hidden bg-black scroll-mt-20">
         <div className="absolute inset-0 opacity-20">
           <img src={textureImg} alt="Texture" className="w-full h-full object-cover" />
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
+              <span className="inline-block text-xs font-display uppercase tracking-[0.3em] text-primary mb-4 border-b border-primary/40 pb-2">
+                Sobre o Trainer
+              </span>
               <h2 className="text-5xl md:text-7xl font-display font-bold uppercase tracking-tight leading-[0.9] mb-8">
                 SUOR, FERRO <br/>E <span className="text-primary">SILÊNCIO.</span>
               </h2>
-              <div className="space-y-6 text-lg text-muted-foreground">
+              <div className="space-y-5 text-lg text-muted-foreground">
                 <p>
-                  A maioria das pessoas vai para a academia para se sentir bem. Nós vamos para sermos forjados sob pressão.
+                  Sou Rafael Vidal — personal trainer há mais de uma década, especialista em Fisiologia do Exercício e em preparação para esportes de força. Comecei treinando atletas amadores num galpão sem ar-condicionado e nunca esqueci o que aquele lugar me ensinou: <span className="text-foreground">resultado se constrói repetição por repetição, não com atalho.</span>
                 </p>
                 <p>
-                  Se você procura treinos fofos, conversa durante o descanso e exercícios que inventaram no Instagram ontem, este não é o lugar.
+                  A maioria das pessoas vai para a academia para se sentir bem. Aqui nós vamos para sermos forjados sob pressão. Se você procura treinos fofos, conversa durante o descanso e exercícios que inventaram no Instagram ontem, este não é o lugar.
                 </p>
                 <p className="text-foreground font-medium border-l-2 border-primary pl-4">
-                  Aqui nós construímos base. Agachamento, terra, supino, desenvolvimento. Cargas pesadas. Recuperação calculada. Nutrição impecável.
+                  O que entrego: periodização real, progressão de carga calculada e cobrança honesta. Agachamento, terra, supino, desenvolvimento. Tudo medido. Tudo ajustado.
                 </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
+                <div className="border border-border bg-card/40 p-4">
+                  <Award className="w-5 h-5 text-primary mb-2" />
+                  <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">CREF Ativo</span>
+                  <span className="block text-sm font-bold text-foreground">023456-G/SP</span>
+                </div>
+                <div className="border border-border bg-card/40 p-4">
+                  <GraduationCap className="w-5 h-5 text-primary mb-2" />
+                  <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">Pós-graduação</span>
+                  <span className="block text-sm font-bold text-foreground">Fisiologia do Exercício</span>
+                </div>
+                <div className="border border-border bg-card/40 p-4">
+                  <Clock className="w-5 h-5 text-primary mb-2" />
+                  <span className="block text-xs uppercase tracking-widest text-muted-foreground mb-1">Experiência</span>
+                  <span className="block text-sm font-bold text-foreground">+ de 12 anos</span>
+                </div>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -154,7 +208,7 @@ export function Home() {
       </section>
 
       {/* Pricing / Plans */}
-      <section id="planos" className="py-24 bg-background">
+      <section id="planos" className="py-24 bg-background scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-wide mb-6">Planos de Forja</h2>
@@ -259,6 +313,43 @@ export function Home() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-24 bg-black relative overflow-hidden scroll-mt-20">
+        <div className="absolute inset-0 opacity-10">
+          <img src={textureImg} alt="Texture" className="w-full h-full object-cover" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10 max-w-4xl">
+          <div className="mb-14 text-center">
+            <span className="inline-block text-xs font-display uppercase tracking-[0.3em] text-primary mb-4 border-b border-primary/40 pb-2">
+              Dúvidas Frequentes
+            </span>
+            <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-wide">
+              Perguntas <span className="text-primary">Diretas.</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 text-lg">
+              Sem rodeios. As respostas que você precisa antes de começar.
+            </p>
+          </div>
+
+          <Accordion type="single" collapsible className="w-full space-y-3">
+            {FAQ_ITEMS.map((item, i) => (
+              <AccordionItem
+                key={i}
+                value={`item-${i}`}
+                className="border border-border bg-card/40 px-6 data-[state=open]:border-primary/60 transition-colors"
+              >
+                <AccordionTrigger className="font-display uppercase tracking-wider text-left text-base md:text-lg hover:no-underline py-5">
+                  {item.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">
+                  {item.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 

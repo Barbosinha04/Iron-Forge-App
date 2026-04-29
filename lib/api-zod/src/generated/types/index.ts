@@ -6,4 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./appointment";
+export * from "./createAppointmentInput";
+export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./listAppointmentsParams";

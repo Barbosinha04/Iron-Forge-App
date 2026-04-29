@@ -14,3 +14,41 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * List appointments. Filter by email to get a specific athlete's bookings.
+ * @summary List appointments
+ */
+export const ListAppointmentsQueryParams = zod.object({
+  email: zod.coerce.string().optional(),
+});
+
+export const ListAppointmentsResponseItem = zod.object({
+  id: zod.number(),
+  nomeAluno: zod.string(),
+  email: zod.string(),
+  dataTreino: zod
+    .string()
+    .describe("ISO date (YYYY-MM-DD) of the training day"),
+  horaTreino: zod.string().describe("Time of the training (HH:mm)"),
+  objetivo: zod.string(),
+  experiencia: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListAppointmentsResponse = zod.array(ListAppointmentsResponseItem);
+
+/**
+ * Schedule a new training appointment.
+ * @summary Create an appointment
+ */
+
+export const createAppointmentBodyEmailMin = 3;
+
+export const CreateAppointmentBody = zod.object({
+  nomeAluno: zod.string().min(1),
+  email: zod.string().min(createAppointmentBodyEmailMin),
+  dataTreino: zod.string().describe("ISO date (YYYY-MM-DD)"),
+  horaTreino: zod.string().describe("HH:mm"),
+  objetivo: zod.string().min(1),
+  experiencia: zod.string().min(1),
+});

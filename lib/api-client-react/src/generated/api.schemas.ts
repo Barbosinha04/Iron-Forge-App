@@ -8,3 +8,39 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface Appointment {
+  id: number;
+  nomeAluno: string;
+  email: string;
+  /** ISO date (YYYY-MM-DD) of the training day */
+  dataTreino: string;
+  /** Time of the training (HH:mm) */
+  horaTreino: string;
+  objetivo: string;
+  experiencia: string;
+  createdAt: string;
+}
+
+export interface CreateAppointmentInput {
+  /** @minLength 1 */
+  nomeAluno: string;
+  /** @minLength 3 */
+  email: string;
+  /** ISO date (YYYY-MM-DD) */
+  dataTreino: string;
+  /** HH:mm */
+  horaTreino: string;
+  /** @minLength 1 */
+  objetivo: string;
+  /** @minLength 1 */
+  experiencia: string;
+}
+
+export type ListAppointmentsParams = {
+  email?: string;
+};
