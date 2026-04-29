@@ -1,4 +1,4 @@
-import { Router, type IRouter } from "express";
+import { Router, type IRouter, type Request, type Response } from "express";
 import { eq, desc } from "drizzle-orm";
 import { db, appointmentsTable } from "@workspace/db";
 import {
@@ -6,6 +6,49 @@ import {
   ListAppointmentsResponse,
   ListAppointmentsQueryParams,
 } from "@workspace/api-zod";
+import { sendAppointmentConfirmation } from "../lib/mailer";
+
+async function createAppointmentHandler(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const parsed = CreateAppointmentBody.safeParse(req.body);
+  if (!parsed.success) {
+    req.log.warn({ errors: parsed.error.message }, "Invalid appointment body");
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+
+  const [row] = await db
+    .insert(appointmentsTable)
+    .values(parsed.data)
+    .returning();
+
+  req.log.info({ id: row.id }, "Appointment created");
+
+  // Fire-and-forget email so a mail failure never breaks the request.
+  sendAppointmentConfirmation({
+    nomeAluno: row.nomeAluno,
+    email: row.email,
+    dataTreino: row.dataTreino,
+    horaTreino: row.horaTreino,
+    objetivo: row.objetivo,
+    experiencia: row.experiencia,
+  })
+    .then((result) => {
+      if (!result.sent) {
+        req.log.warn(
+          { id: row.id, reason: result.reason },
+          "Confirmation email not sent",
+        );
+      }
+    })
+    .catch((err) => {
+      req.log.error({ err, id: row.id }, "Confirmation email threw");
+    });
+
+  res.status(201).json(row);
+}
 
 const router: IRouter = Router();
 
@@ -30,35 +73,9 @@ router.get("/appointments", async (req, res): Promise<void> => {
   res.json(ListAppointmentsResponse.parse(rows));
 });
 
-router.post("/appointments", async (req, res): Promise<void> => {
-  const parsed = CreateAppointmentBody.safeParse(req.body);
-  if (!parsed.success) {
-    req.log.warn({ errors: parsed.error.message }, "Invalid appointment body");
-    res.status(400).json({ error: parsed.error.message });
-    return;
-  }
-
-  const [row] = await db
-    .insert(appointmentsTable)
-    .values(parsed.data)
-    .returning();
-
-  req.log.info({ id: row.id }, "Appointment created");
-  res.status(201).json(row);
-});
+router.post("/appointments", createAppointmentHandler);
 
 export default router;
 
 export const agendarAlias: IRouter = Router();
-agendarAlias.post("/agendar", async (req, res): Promise<void> => {
-  const parsed = CreateAppointmentBody.safeParse(req.body);
-  if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.message });
-    return;
-  }
-  const [row] = await db
-    .insert(appointmentsTable)
-    .values(parsed.data)
-    .returning();
-  res.status(201).json(row);
-});
+agendarAlias.post("/agendar", createAppointmentHandler);
