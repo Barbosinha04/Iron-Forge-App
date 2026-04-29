@@ -1,0 +1,34 @@
+Atue como um Desenvolvedor Front-end Sênior especialista em UI/UX. Sua tarefa é criar o front-end completo de um site de agendamento de treinos e consultoria para um Personal Trainer, focado em uma experiência de usuário impecável e design moderno.
+
+**Stack Tecnológico Obrigatório:**
+- Framework: React (com Vite)
+- Estilização: Tailwind CSS
+- Componentes de UI: shadcn/ui e HeroUI (utilize para cards de planos, botões, modais e formulários com visual premium)
+- Ícones: Lucide React
+- Roteamento: React Router DOM (se necessário para navegação)
+
+**Identidade Visual e Tema:**
+- Estilo: Focado em força, alta performance e musculação (estilo "Iron Forge").
+- Paleta de Cores: Tema "Dark Mode" por padrão. Fundos em tons de grafite escuro e preto, com detalhes e botões de ação (CTA) em cores de alta energia e contraste (como laranja metálico, vermelho intenso ou amarelo neon).
+- Tipografia: Fontes sem serifa, robustas, geométricas e modernas (com pesos em Bold/Black para os cabeçalhos).
+
+**Estrutura da Interface e Componentes Necessários:**
+
+1. **Página Inicial (Landing Page):**
+   - Hero Section: Um título de impacto sobre transformação e resultados, seguido de um botão CTA grande ("Agendar Avaliação" ou "Começar Agora").
+   - Seção de Especialidades: Ícones ou pequenos cards destacando áreas de atuação (ex: Hipertrofia, Powerlifting, Emagrecimento, CrossFit).
+   - Seção de Planos/Consultoria: Cards de preços bem desenhados destacando os serviços (Mensal, Trimestral, Presencial vs. Online).
+
+2. **Fluxo de Agendamento (O Core da Aplicação):**
+   - Uma interface de calendário limpa e interativa para o aluno escolher o dia.
+   - Uma grade (grid) de horários disponíveis (slots) que podem ser selecionados.
+   - Um formulário rápido de confirmação (Nome, Objetivo Principal, Nível de Experiência).
+
+3. **Dashboard Simples do Aluno:**
+   - Um painel com um resumo rápido: "Seu Próximo Treino" e "Status da Consultoria".
+
+**Requisitos de Qualidade:**
+- O layout deve ser estritamente Mobile-First e 100% responsivo, já que a maioria dos alunos agendará pelo celular.
+- Estruture o código em componentes modulares, limpos e fáceis de dar manutenção.
+- Inclua transições suaves (CSS transitions) nos botões e efeitos de "hover" nos cards para criar uma sensação de interface fluida e interativa.
+- Gere o código funcional dessas telas focando na excelência do design e da usabilidade do front-end.

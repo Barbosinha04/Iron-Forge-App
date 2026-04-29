@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "4ozRrJk6Wm6NMpFzN7jbk"
+uri = "file://artifacts/iron-forge/src/assets/hero-bg.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "JIj0x3LbOvw02CeMi5kV-"
+uri = "file://artifacts/iron-forge/src/assets/specialty-1.png"
+type = "image"
+title = "Crossfit specialty"
+
+[[generated]]
+id = "3hbmDooqzEsiKPRK-6Yhy"
+uri = "file://artifacts/iron-forge/src/assets/bg-texture.png"
+type = "image"
+title = "generated_image"
